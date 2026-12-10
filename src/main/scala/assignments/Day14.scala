@@ -21,7 +21,7 @@ object Day14:
     val sand = drop(source)(using cave, bottom)
     if isSettled(sand) then (cave -- rock).size else fill(cave + sand)
 
-  def parse(pair: Seq[String]): Seq[Point] =
+  def parse(pair: Seq[String]): Set[Point] =
     val Seq(x1, y1) = pair.head.split(',').toSeq
     val Seq(x2, y2) = pair.last.split(',').toSeq
     Line(Point(x1.toInt, y1.toInt), Point(x2.toInt, y2.toInt)).points

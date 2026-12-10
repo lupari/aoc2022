@@ -9,7 +9,7 @@ object Day16:
   case class Valve(label: String, rate: Int, tunnels: List[String])
 
   def duration(v1: Valve, v2: Valve): Int =
-    bfs.search(v1)(v => v.tunnels.map(valves(_)))(_ == v2).get + 1
+    bfs.search(v1)(v => v.tunnels.map(valves(_)))(_ == v2).map((steps, _) => steps).get + 1
 
   def build(v: Valve): (String, Map[String, Int]) =
     val m = valves.values.map(vv => vv -> duration(v, vv)).toMap

@@ -21,7 +21,7 @@ object Day12:
 
   def search(c: Char): Int =
     val end = grid.find(_._2 == 'E').get._1
-    bfs.search(end)(neighbors)(grid(_) == c).get
+    bfs.search(end)(neighbors)(grid(_) == c).map((steps, _) => steps).get
 
   def partOne(): Int = search('S')
   def partTwo(): Int = search('a')
